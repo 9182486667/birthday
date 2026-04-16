@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">	
+    <title>Birthday Story</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1 id="text">Today is your birthday 🎉</h1>
+    <button onclick="nextStep()">Next ➡️</button>
+</div>
+
+<script>
+let step = 0;
+
+function nextStep() {
+    const text = document.getElementById("text");
+
+    step++;
+
+    if(step === 1) text.innerHTML = "We need to cut the cake 🎂";
+    else if(step === 2) text.innerHTML = "But where is the cake? 🤔";
+    else if(step === 3) text.innerHTML = "Okay... let's prepare it! 👩‍🍳";
+    else if(step === 4) {
+        window.location.href = "kitchen.html";
+    }
+}
+</script>
+
+</body>
+</html>

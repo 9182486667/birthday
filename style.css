@@ -1,0 +1,221 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at bottom, #140028, #000000);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+.container {
+    position: relative;
+    top: 60px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 42px;
+    color: #ffd6ff;
+    text-shadow: 0 0 15px pink;
+}
+.princess {
+
+width: 220px;
+
+border-radius: 20px;
+
+box-shadow: 0 0 25px pink;
+
+margin: 20px 0;
+
+}
+
+.message {
+    font-size: 18px;
+    margin: 10px;
+}
+
+/* BUTTON */
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    background: linear-gradient(45deg, #ff66cc, #ff3399);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 10px pink;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #ff1493;
+}
+
+/* LANTERN */
+
+.lantern {
+    position: absolute;
+    width: 35px;
+    height: 55px;
+    background: linear-gradient(to bottom, #ffd27f, #ff8c00);
+    border-radius: 8px 8px 12px 12px;
+
+    box-shadow:
+        0 0 15px rgba(255,150,0,0.8),
+        0 0 30px rgba(255,120,0,0.6),
+        0 0 50px rgba(255,100,0,0.4);
+
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+
+    0% {
+        bottom: -80px;
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        bottom: 100%;
+        opacity: 0;
+    }
+
+}
+
+/* POPUP */
+
+.notification {
+
+    display: none;
+
+    align-items: center;
+
+    background: white;
+
+    color: black;
+
+    padding: 12px;
+
+    border-radius: 14px;
+
+    width: 280px;
+
+    margin: 20px auto;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,0.6);
+
+}
+
+/* SHOW POPUP */
+
+.showPopup {
+
+    display: flex;
+
+    animation: popupSlide 1s forwards;
+
+}
+
+@keyframes popupSlide {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(-40px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+/* INSTAGRAM LOGO */
+
+.insta-logo {
+
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+
+}
+
+.notif-text {
+
+    text-align: left;
+    font-size: 14px;
+
+}
+
+/* NEXT BUTTON */
+
+#nextBtn {
+
+    display: none;
+
+}
+.princess {
+
+width: 260px;
+
+border-radius: 20px;
+
+box-shadow: 0 0 25px pink;
+
+margin: 20px 0;
+
+/* IMPORTANT */
+
+transition: opacity 2s ease;
+
+}
+
+/* Fade class */
+
+.fade-out {
+
+opacity: 0;
+
+
+}
+.paint-title {
+
+font-family: "Brush Script MT", "Segoe Script", cursive;
+
+font-size: 58px;
+
+text-align: center;
+
+margin-top: 20px;
+
+/* Solid Royal Gold Color */
+
+color: #c9a227;
+
+/* Clean shadow (paint depth, not glow) */
+
+text-shadow:
+2px 2px 0 #5a3d1e,
+3px 3px 4px rgba(0,0,0,0.3);
+
+}
+
