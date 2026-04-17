@@ -197,6 +197,7 @@ opacity: 0;
 
 
 }
+
 .paint-title {
 
 font-family: "Brush Script MT", "Segoe Script", cursive;
@@ -218,4 +219,8 @@ text-shadow:
 3px 3px 4px rgba(0,0,0,0.3);
 
 }
-
+#cartBox div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

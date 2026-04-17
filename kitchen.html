@@ -23,7 +23,11 @@
 
     <p id="status"></p>
 </div>
+let stored = JSON.parse(localStorage.getItem("ingredients"));
 
+if (stored) {
+    console.log("Purchased:", stored);
+}
 <script>
 let added = [];
 
