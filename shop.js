@@ -7,29 +7,35 @@ let items = [
 ];
 
 function render() {
-    let html = "";
+    let box = document.getElementById("items");
+    box.innerHTML = "";
+
     let total = 0;
 
     items.forEach((item, i) => {
         total += item.price * item.qty;
 
-        html += `
-        <div style="margin:10px; padding:10px; background:#222; border-radius:10px;">
-            <b>${item.name}</b><br>
-            $${item.price} × ${item.qty}
-            <br>
-            <button onclick="add(${i})">+</button>
-            <button onclick="removeItem(${i})">-</button>
+        box.innerHTML += `
+        <div class="item">
+            <div>
+                <h3>${item.name}</h3>
+                <p>$${item.price} × ${item.qty}</p>
+            </div>
+
+            <div>
+                <button onclick="add(${i})">+</button>
+                <button onclick="removeItem(${i})">-</button>
+            </div>
         </div>
         `;
     });
 
-    document.getElementById("cartBox").innerHTML = html;
-    document.getElementById("total").innerText = "Total: $" + total;
+    document.getElementById("total").innerText = total;
 }
 
 function add(i) {
     items[i].qty++;
+    animateClick(event.target);
     render();
 }
 
@@ -40,17 +46,26 @@ function removeItem(i) {
     }
 }
 
+function animateClick(btn) {
+    btn.style.transform = "scale(0.8)";
+    setTimeout(() => btn.style.transform = "scale(1)", 150);
+}
+
 function checkout() {
     let selected = items.filter(i => i.qty > 0);
 
     if (selected.length < 5) {
-        alert("Buy all ingredients to continue!");
+        alert("Buy all ingredients!");
         return;
     }
 
     localStorage.setItem("ingredients", JSON.stringify(selected));
 
-    window.location.href = "kitchen.html";
+    document.body.style.opacity = "0";
+
+    setTimeout(() => {
+        window.location.href = "kitchen.html";
+    }, 500);
 }
 
 render();

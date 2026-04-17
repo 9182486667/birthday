@@ -2,107 +2,40 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Kitchen</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Kitchen Game</title>
+    <link rel="stylesheet" href="kitchen.css">
 </head>
 
 <body>
 
 <div class="container">
-    <h1>Let's make the cake 👩‍🍳</h1>
 
-    <div id="bowl">🥣</div>
+    <h1>👩‍🍳 Make Your Cake</h1>
 
-    <div class="ingredients">
-        <button onclick="addIngredient('sugar')">Sugar</button>
-        <button onclick="addIngredient('flour')">Flour</button>
-        <button onclick="addIngredient('eggs')">Eggs</button>
-        <button onclick="addIngredient('milk')">Milk</button>
-        <button onclick="addIngredient('butter')">Butter</button>
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+        <div id="bar"></div>
     </div>
 
-    <p id="status"></p>
+    <!-- BOWL -->
+    <div id="bowl">🥣</div>
+
+    <!-- INGREDIENTS -->
+    <div class="ingredients">
+
+        <button onclick="add('sugar')">Sugar</button>
+        <button onclick="add('flour')">Flour</button>
+        <button onclick="add('eggs')">Eggs</button>
+        <button onclick="add('milk')">Milk</button>
+        <button onclick="add('butter')">Butter</button>
+
+    </div>
+
+    <p id="status">Pick ingredients to start</p>
+
 </div>
-let stored = JSON.parse(localStorage.getItem("ingredients"));
 
-if (stored) {
-    console.log("Purchased:", stored);
-}
-<script>
-let added = [];
-
-function addIngredient(item) {
-    if (added.includes(item)) return;
-
-    added.push(item);
-
-    document.getElementById("status").innerHTML =
-        "🧁 Added: " + added.join(", ");
-
-    createDrop(item);
-
-    // when all ingredients added
-    if (added.length === 5) {
-        setTimeout(() => {
-            startMixing();
-        }, 800);
-    }
-}
-
-/* DROP ANIMATION */
-function createDrop(item) {
-    let el = document.createElement("div");
-    el.innerHTML = "⬇️ " + item;
-    el.style.position = "absolute";
-    el.style.left = Math.random() * 80 + "%";
-    el.style.top = "0px";
-    el.style.fontSize = "18px";
-    el.style.color = "white";
-    el.style.transition = "top 0.03s linear";
-
-    document.body.appendChild(el);
-
-    let fall = 0;
-
-    let anim = setInterval(() => {
-        fall += 5;
-        el.style.top = fall + "px";
-
-        if (fall > 300) {
-            clearInterval(anim);
-            el.remove();
-        }
-    }, 20);
-}
-
-/* MIXING PHASE */
-function startMixing() {
-    document.getElementById("status").innerHTML =
-        "🥣 Mixing batter...";
-
-    let bowl = document.getElementById("bowl");
-    bowl.style.transform = "rotate(10deg)";
-
-    setTimeout(() => {
-        bowl.style.transform = "rotate(-10deg)";
-    }, 200);
-
-    setTimeout(() => {
-        bowl.style.transform = "rotate(0deg)";
-        startBaking();
-    }, 1200);
-}
-
-/* BAKING + NEXT PAGE */
-function startBaking() {
-    document.getElementById("status").innerHTML =
-        "🔥 Baking in oven... please wait";
-
-    setTimeout(() => {
-        window.location.href = "cake.html";
-    }, 2500);
-}
-</script>
+<script src="kitchen.js"></script>
 
 </body>
 </html>
