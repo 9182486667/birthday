@@ -11,7 +11,7 @@ btn.style.display = "none";
 
 /* Lantern Animation */
 
-for (let i = 0; i < 12; i++) {
+for (let i = 0; i < 30; i++) {
 
 let lantern =
 document.createElement("div");

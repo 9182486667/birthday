@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Baking 🔥</title>
+
+<style>
+body{
+  margin:0;
+  background:#111;
+  color:white;
+  font-family:Segoe UI;
+  text-align:center;
+}
+
+.oven{
+  margin:100px auto;
+  width:200px;
+  height:200px;
+  border:4px solid orange;
+  border-radius:20px;
+  position:relative;
+}
+
+.cake{
+  width:100px;
+  height:50px;
+  background:#ffb6c1;
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  animation:rise 4s forwards;
+}
+
+@keyframes rise{
+  from{height:50px;}
+  to{height:120px;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Baking your cake...</h1>
+
+<div class="oven">
+  <div class="cake"></div>
+</div>
+
+<script>
+setTimeout(()=>{
+setTimeout(()=>{
+  window.location.href = "cut.html";
+},5000);
+</script>
+
+</body>
+</html>

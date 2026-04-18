@@ -1,32 +1,172 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">	
-    <title>Birthday Story</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Birthday Choice 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#141e30,#243b55);
+  overflow: hidden;
+  color: white;
+}
+
+/* balloons */
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 50px;
+  border-radius: 50%;
+  animation: floatUp 10s infinite linear;
+}
+
+.balloon:nth-child(1){left:10%;background:#ff4e50;animation-delay:0s;}
+.balloon:nth-child(2){left:30%;background:#fc913a;animation-delay:2s;}
+.balloon:nth-child(3){left:60%;background:#f9d423;animation-delay:4s;}
+.balloon:nth-child(4){left:80%;background:#24c6dc;animation-delay:6s;}
+
+@keyframes floatUp {
+  from {transform:translateY(0);opacity:1;}
+  to {transform:translateY(-120vh);opacity:0;}
+}
+
+/* card */
+.container {
+  background: rgba(255,255,255,0.95);
+  color: #222;
+  padding: 50px;
+  border-radius: 25px;
+  text-align: center;
+  width: 520px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(40px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* buttons */
+button {
+  padding: 14px 30px;
+  margin: 10px;
+  border: none;
+  border-radius: 40px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(45deg,#ff512f,#dd2476);
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* loading animation */
+#stepBox {
+  display: none;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+/* shimmer */
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 40%;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+}
+
+button:hover::after {
+  animation: shine 0.7s ease;
+}
+
+@keyframes shine {
+  100% { left: 200%; }
+}
+
+/* fade out */
+.fade-out {
+  animation: fadeOut 0.8s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(10px);
+  }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1 id="text">Today is your birthday 🎉</h1>
-    <button onclick="nextStep()">Next ➡️</button>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<div class="container" id="box">
+
+  <h1>🎂 What do you want?</h1>
+  <p>Select your cake journey</p>
+
+  <button onclick="choose('buy')">🛒 Buy Cake</button>
+  <button onclick="choose('make')">👩‍🍳 Make Cake</button>
+
+  <div id="stepBox">
+    <p id="stepText"></p>
+  </div>
+
 </div>
 
 <script>
-let step = 0;
 
-function nextStep() {
-    const text = document.getElementById("text");
+function choose(mode){
 
-    step++;
+  localStorage.setItem("mode", mode);
 
-    if(step === 1) text.innerHTML = "We need to cut the cake 🎂";
-    else if(step === 2) text.innerHTML = "But where is the cake? 🤔";
-    else if(step === 3) text.innerHTML = "Okay... let's prepare it! 👩‍🍳";
-    else if(step === 4) {
-        window.location.href = "shop.html";
+  const box = document.getElementById("box");
+  const stepBox = document.getElementById("stepBox");
+  const stepText = document.getElementById("stepText");
+
+  stepBox.style.display = "block";
+
+  if(mode === "buy"){
+    stepText.innerText = "🛒 Redirecting to Swiggy Store...";
+  }
+
+  if(mode === "make"){
+    stepText.innerText = "👩‍🍳 Opening Kitchen Lab... preparing ingredients game 🎂";
+  }
+
+  box.classList.add("fade-out");
+
+  setTimeout(()=>{
+    if(mode === "buy"){
+      window.location.href = "shop.html";
+    } else {
+      window.location.href = "make.html";
     }
+  },900);
 }
+
 </script>
 
 </body>

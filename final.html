@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>🎉 Delivery Complete</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background: radial-gradient(circle at top,#ff512f,#dd2476);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* container */
+.container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* title */
+h1{
+  font-size:40px;
+  animation:pop 1s ease;
+}
+
+/* message */
+p{
+  font-size:20px;
+  opacity:0.9;
+}
+
+/* confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:white;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-100vh);}
+  to{transform:translateY(100vh);}
+}
+
+@keyframes pop{
+  from{transform:scale(0);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+/* button */
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff512f;
+  cursor:pointer;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎂 Delivered Successfully!</h1>
+  <p id="msg"></p>
+  <button onclick="restart()">🔄 Start Again</button>
+</div>
+
+<script>
+
+/* get item */
+let mode = localStorage.getItem("mode");
+let item = localStorage.getItem("item");
+
+let msg = "";
+
+if(mode === "buy"){
+  msg = "🚚 Your " + item + " was delivered successfully ❤️";
+}
+else if(mode === "make"){
+  msg = "👩‍🍳 You made this cake with love 🎂✨";
+}
+else{
+  msg = "🎁 Surprise completed!";
+}
+
+document.getElementById("msg").innerText = msg;
+document.getElementById("msg").innerText =
+  "Your " + item + " has been delivered with love ❤️";
+
+/* confetti generator */
+for(let i=0;i<60;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"%";
+  c.style.animationDuration=(2+Math.random()*3)+"s";
+  c.style.background=
+    ["#fff","#ffeb3b","#ff4081","#4caf50","#03a9f4"]
+    [Math.floor(Math.random()*5)];
+  document.body.appendChild(c);
+}
+
+/* restart */
+function restart(){
+  window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>

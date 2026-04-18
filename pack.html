@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Packing 🎁</title>
+
+<style>
+body {
+  margin: 0;
+  background: #f0f8ff;
+  text-align: center;
+  font-family: Arial;
+}
+
+.box {
+  width: 150px;
+  height: 150px;
+  background: #ff6f61;
+  margin: 100px auto;
+  position: relative;
+  animation: pack 2s forwards;
+}
+
+@keyframes pack {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎁 Packing your cake...</h1>
+
+<div class="box"></div>
+
+<script>
+setTimeout(() => {
+  window.location.href = "delivery.html";
+}, 3000);
+</script>
+
+</body>
+</html>

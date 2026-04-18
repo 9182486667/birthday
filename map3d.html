@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D Swiggy Rider 🚀</title>
+
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+/* HUD */
+.hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-family: Arial;
+  z-index: 10;
+}
+</style>
+
+<!-- Google Maps -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+
+<!-- Three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="hud" id="status">
+🛵 Rider starting...
+</div>
+
+<div id="map"></div>
+
+<script>
+
+let map;
+let riderMarker;
+let progress = 0;
+
+/* 1. INIT GOOGLE MAP */
+function initMap(){
+
+  map = new google.maps.Map(document.getElementById("map"), {
+    center: { lat: 16.5062, lng: 80.6480 },
+    zoom: 16,
+    mapTypeId: "roadmap"
+  });
+
+  riderMarker = new google.maps.Marker({
+    position: { lat: 16.5062, lng: 80.6480 },
+    map: map,
+    icon: {
+      url: "https://cdn-icons-png.flaticon.com/512/1995/1995574.png",
+      scaledSize: new google.maps.Size(50, 50)
+    }
+  });
+
+  animateRider();
+}
+
+/* 2. SIMULATE ROUTE MOVEMENT */
+function animateRider(){
+
+  let lat = 16.5062;
+  let lng = 80.6480;
+
+  let interval = setInterval(() => {
+
+    progress += 0.001;
+
+    lat += 0.0003;
+    lng += 0.0004;
+
+    let pos = { lat, lng };
+
+    riderMarker.setPosition(pos);
+    map.panTo(pos);
+
+    updateStatus(progress);
+
+    if(progress >= 1){
+
+      clearInterval(interval);
+
+      document.getElementById("status").innerText = "🎉 Delivered Successfully";
+
+      setTimeout(() => {
+        window.location.href = "delivery.html";
+      }, 2000);
+    }
+
+  }, 100);
+}
+
+/* 3. STATUS UI */
+function updateStatus(p){
+
+  if(p < 0.3){
+    document.getElementById("status").innerText = "📦 Order picked up";
+  }
+  else if(p < 0.6){
+    document.getElementById("status").innerText = "🛵 Rider on real road";
+  }
+  else if(p < 0.9){
+    document.getElementById("status").innerText = "🚦 Navigating traffic";
+  }
+  else{
+    document.getElementById("status").innerText = "📍 Arriving soon";
+  }
+}
+
+/* START */
+initMap();
+
+</script>
+
+</body>
+</html>

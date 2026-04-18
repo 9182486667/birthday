@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Surprise 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  background: #fff;
+  text-align: center;
+  font-family: Arial;
+}
+
+/* Gift box */
+.gift {
+  width: 150px;
+  height: 150px;
+  background: #ff6f61;
+  margin: 100px auto;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Lid */
+.lid {
+  width: 150px;
+  height: 40px;
+  background: #ff3b2e;
+  position: absolute;
+  top: 0;
+  transition: 1s;
+}
+
+/* Cake hidden */
+.cake {
+  width: 250px;
+  margin-top: 20px;
+  opacity: 0;
+  transition: 1s;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎁 Tap to Open Your Gift</h1>
+
+<div class="gift" onclick="openGift()">
+  <div class="lid" id="lid"></div>
+</div>
+
+<img class="cake" id="cake"
+src="https://images.unsplash.com/photo-1601972599720-36938d4ecd31">
+
+<h2 id="text" style="opacity:0;">🎉 Happy Birthday Chota Bheem 🎂</h2>
+
+<script>
+function openGift() {
+  document.getElementById("lid").style.top = "-80px";
+
+  document.getElementById("cake").style.opacity = "1";
+
+  document.getElementById("text").style.opacity = "1";
+}
+</script>
+
+</body>
+</html>

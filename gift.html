@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Receive Gift 🎁</title>
+
+<style>
+body {
+  margin: 0;
+  background: #222;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.box {
+  font-size: 80px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.box:hover {
+  transform: scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<div>
+  <h1>🎁 Tap to Receive Your Gift</h1>
+  <div class="box" onclick="openGift()">🎁</div>
+</div>
+
+<script>
+function openGift(){
+  document.body.innerHTML =
+    "<h1>🎂 Opening your surprise...</h1>";
+
+  setTimeout(() => {
+    window.location.href = "cake.html";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>

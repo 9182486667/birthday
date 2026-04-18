@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">	
+<title>Oven 🔥</title>
+<style>
+body{
+  background:#111;
+  color:white;
+  text-align:center;
+  font-family:Segoe UI;
+}
+
+.oven{
+  font-size:120px;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<h2>🔥 Baking your cake...</h2>
+<div class="oven">🔥🍰🔥</div>
+
+<script>
+setTimeout(()=>{
+  window.location.href="cake.html";
+},5000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Swiggy Cinematic Delivery 🎬</title>
+
+<style>
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to top, #050505, #111827);
+}
+
+/* STATUS TEXT */
+.message {
+  position: absolute;
+  top: 50px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 28px;
+  letter-spacing: 1px;
+  transition: 0.5s;
+  text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* CITY */
+.city {
+  position: absolute;
+  bottom: 120px;
+  width: 200%;
+  height: 200px;
+  background: repeating-linear-gradient(
+    to right,
+    #0b0b0b 0,
+    #0b0b0b 80px,
+    #151515 80px,
+    #151515 160px
+  );
+  animation: cityMove 25s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes cityMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ROAD */
+.road {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 120px;
+  background: #0a0a0a;
+}
+
+/* ROAD LINE */
+.line {
+  position: absolute;
+  bottom: 55px;
+  width: 200%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    to right,
+    #ffffff 0,
+    #ffffff 30px,
+    transparent 30px,
+    transparent 60px
+  );
+  animation: roadMove 0.8s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes roadMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-60px); }
+}
+
+/* RAIN (SOFT CINEMATIC) */
+.rain {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    transparent,
+    rgba(255,255,255,0.08) 2px
+  );
+  animation: rain 0.6s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes rain {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+/* BIKE */
+.bike {
+  position: absolute;
+  bottom: 85px;
+  left: -200px;
+  transition: left 0.15s linear;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6));
+}
+
+.bike img {
+  width: 150px;
+  animation: bounce 0.25s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2px); }
+}
+
+/* HEADLIGHT */
+.light {
+  position: absolute;
+  bottom: 90px;
+  left: 110px;
+  width: 140px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(255,255,200,0.7), transparent 70%);
+  transform: rotate(-10deg);
+  animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* FADE OUT */
+.fade-out {
+  opacity: 0;
+  transition: 1s ease;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="message" id="msg">
+🛵 Picking up your order...
+</div>
+
+<div class="city"></div>
+<div class="road"></div>
+<div class="line"></div>
+<div class="rain"></div>
+
+<div class="bike" id="bike">
+  <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png">
+  <div class="light"></div>
+</div>
+
+<script>
+
+let bike = document.getElementById("bike");
+let msg = document.getElementById("msg");
+
+let progress = 0;
+
+/* SMOOTH DELIVERY ENGINE */
+let move = setInterval(() => {
+
+  progress += 1;
+
+  bike.style.left = progress + "%";
+
+  /* STATUS ENGINE (REALISTIC TIMELINE) */
+  if(progress < 20){
+    msg.innerText = "🍳 Order picked from kitchen...";
+  }
+  else if(progress < 50){
+    msg.innerText = "🛵 On the way...";
+  }
+  else if(progress < 80){
+    msg.innerText = "🚦 Navigating traffic...";
+  }
+  else if(progress < 95){
+    msg.innerText = "📍 Reaching destination...";
+  }
+  else{
+    msg.innerText = "🎁 Arriving...";
+  }
+
+  /* STOP AT END */
+  if(progress >= 95){
+    clearInterval(move);
+
+    setTimeout(() => {
+      document.body.classList.add("fade-out");
+    }, 1000);
+
+    setTimeout(() => {
+      window.location.href = "final.html";
+    }, 2000);
+  }
+
+}, 120);
+
+</script>
+
+</body>
+</html>

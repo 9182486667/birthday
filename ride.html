@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Delivery 🛵</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:linear-gradient(to top,#0f2027,#203a43);
+  color:white;
+  text-align:center;
+}
+
+.city{
+  position:absolute;
+  bottom:120px;
+  width:200%;
+  height:200px;
+  background:repeating-linear-gradient(to right,#222 0,#333 100px);
+  animation:move 10s linear infinite;
+}
+
+@keyframes move{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+.bike{
+  position:absolute;
+  bottom:90px;
+  left:-200px;
+  animation:ride 6s ease-in-out forwards;
+}
+
+@keyframes ride{
+  0%{left:-200px;}
+  100%{left:110%;}
+}
+
+.bike img{
+  width:160px;
+  filter:drop-shadow(0 10px 10px black);
+}
+</style>
+</head>
+
+<body>
+
+<div class="city"></div>
+
+<div class="bike">
+  <img src="https://cdn-icons-png.flaticon.com/512/1995/1995479.png">
+</div>
+
+<h2 id="msg">🛵 On the way...</h2>
+
+<script>
+setTimeout(()=>{
+  msg.innerText="📦 Almost there...";
+},2000);
+
+setTimeout(()=>{
+  window.location.href="open.html";
+},5000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Live Tracking</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+#map{
+  height:100vh;
+}
+
+.rider-icon {
+  width: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+const socket = io();
+const orderId = localStorage.getItem("orderId");
+
+/* REAL MAP (OpenStreetMap) */
+const map = L.map('map').setView([16.5062,80.6480], 15);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19
+}).addTo(map);
+
+/* RIDER ICON (helmet + bag style) */
+const riderIcon = L.icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/1048/1048313.png",
+  iconSize: [50, 50]
+});
+
+let rider = L.marker([16.5062,80.6480], {icon:riderIcon}).addTo(map);
+
+socket.on("location",(data)=>{
+
+  if(data.id !== orderId) return;
+
+  rider.setLatLng([data.lat, data.lng]);
+
+});
+
+</script>
+
+</body>
+</html>

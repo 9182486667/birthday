@@ -1,14 +1,18 @@
+let order = JSON.parse(localStorage.getItem("order")) || [];
 let progress = 0;
-let added = new Set();
 
-function add(item) {
-
-    if (added.has(item)) return;
-
-    added.add(item);
+window.onload = () => {
+    if (!order.length) {
+        alert("No ingredients found! Go to shop first 🛒");
+        window.location.href = "shop.html";
+    }
 
     document.getElementById("status").innerText =
-        "Added: " + Array.from(added).join(", ");
+        "Cooking with: " + order.join(", ");
+};
+
+function add(item) {
+    if (!order.includes(item)) return;
 
     progress += 20;
 
@@ -17,44 +21,24 @@ function add(item) {
     animateBowl();
 
     if (progress >= 100) {
-        startMixing();
+        startBake();
     }
 }
 
-/* bowl animation */
 function animateBowl() {
     let bowl = document.getElementById("bowl");
 
+    bowl.innerText = "🥣 Mixing...";
+
     bowl.style.transform = "rotate(10deg)";
-
-    setTimeout(() => {
-        bowl.style.transform = "rotate(-10deg)";
-    }, 150);
-
-    setTimeout(() => {
-        bowl.style.transform = "rotate(0deg)";
-    }, 300);
+    setTimeout(() => bowl.style.transform = "rotate(-10deg)", 200);
+    setTimeout(() => bowl.style.transform = "rotate(0deg)", 400);
 }
 
-/* mixing stage */
-function startMixing() {
+function startBake() {
+    document.getElementById("status").innerText = "🔥 Baking in oven...";
 
-    document.getElementById("status").innerText =
-        "🥣 Mixing batter...";
-
-    let bar = document.getElementById("bar");
-    bar.style.background = "linear-gradient(90deg, #00f, #0ff)";
-
-    setTimeout(startBaking, 2000);
-}
-
-/* baking */
-function startBaking() {
-
-    document.getElementById("status").innerText =
-        "🔥 Baking in oven...";
-
-    document.getElementById("bowl").innerText = "🔥";
+    document.getElementById("bowl").innerText = "🔥 Oven working...";
 
     setTimeout(() => {
         window.location.href = "cake.html";

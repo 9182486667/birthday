@@ -1,41 +1,94 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Kitchen Game</title>
-    <link rel="stylesheet" href="kitchen.css">
+<meta charset="UTF-8">
+<title>Kitchen Game 🍳</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:#111827;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  justify-content:space-around;
+  margin-top:30px;
+}
+
+.item{
+  width:100px;
+  padding:10px;
+  background:#1f2937;
+  border-radius:10px;
+  cursor:grab;
+}
+
+.bowl{
+  width:250px;
+  height:250px;
+  border:3px dashed white;
+  border-radius:50%;
+  margin:auto;
+  margin-top:50px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:18px;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+}
+</style>
 </head>
 
 <body>
 
+<h2>🥣 Drag Ingredients into Bowl</h2>
+
 <div class="container">
-
-    <h1>👩‍🍳 Make Your Cake</h1>
-
-    <!-- PROGRESS BAR -->
-    <div class="progress">
-        <div id="bar"></div>
-    </div>
-
-    <!-- BOWL -->
-    <div id="bowl">🥣</div>
-
-    <!-- INGREDIENTS -->
-    <div class="ingredients">
-
-        <button onclick="add('sugar')">Sugar</button>
-        <button onclick="add('flour')">Flour</button>
-        <button onclick="add('eggs')">Eggs</button>
-        <button onclick="add('milk')">Milk</button>
-        <button onclick="add('butter')">Butter</button>
-
-    </div>
-
-    <p id="status">Pick ingredients to start</p>
-
+  <div class="item" draggable="true" ondragstart="drag(event)" id="sugar">Sugar</div>
+  <div class="item" draggable="true" ondragstart="drag(event)" id="egg">Egg</div>
+  <div class="item" draggable="true" ondragstart="drag(event)" id="milk">Milk</div>
+  <div class="item" draggable="true" ondragstart="drag(event)" id="flour">Flour</div>
+  <div class="item" draggable="true" ondragstart="drag(event)" id="butter">Butter</div>
 </div>
 
-<script src="kitchen.js"></script>
+<div class="bowl" ondrop="drop(event)" ondragover="allow(event)" id="bowl">
+Drop Here 🥣
+</div>
+
+<button onclick="next()">Mix & Continue</button>
+
+<script>
+
+function allow(e){ e.preventDefault(); }
+
+function drag(e){
+  e.dataTransfer.setData("text", e.target.id);
+}
+
+function drop(e){
+  e.preventDefault();
+  let id = e.dataTransfer.getData("text");
+  let el = document.getElementById(id);
+  document.getElementById("bowl").appendChild(el);
+}
+
+function next(){
+  window.location.href="mix.html";
+}
+
+</script>
 
 </body>
 </html>

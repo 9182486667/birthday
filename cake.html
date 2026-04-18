@@ -1,64 +1,53 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Cake Time 🎂</title>
-    <link rel="stylesheet" href="cake.css">
+<meta charset="UTF-8">	
+<title>Decorate Cake 🎂</title>
+<style>
+body{
+  background:#1e293b;
+  color:white;
+  text-align:center;
+  font-family:Segoe UI;
+}
+
+.cake{
+  font-size:120px;
+  margin-top:50px;
+}
+
+.btn{
+  padding:10px 20px;
+  margin:5px;
+}
+</style>
 </head>
+
 <body>
 
-<h1>🎂 Your Cake is Ready</h1>
-<p>Let’s decorate & cut it 💖</p>
+<h2>🎂 Final Decoration</h2>
 
-<div class="cake-area">
+<div class="cake" id="cake">🍰</div>
 
-    <div id="bowl-area"></div>
+<button class="btn" onclick="slice()">Cut Cake</button>
+<button class="btn" onclick="cream()">Add Cream</button>
+<button class="btn" onclick="top()">Add Toppings</button>
 
-    <div id="cake">🍰</div>
-
-</div>
-<div class="controls">
-    <button onclick="decorate()">🍫 Add Cream</button>
-    <button onclick="cutCake()">🔪 Cut Cake</button>
-</div>
-
-<div id="finalMsg"></div>
 <script>
-function decorate() {
-    let cake = document.getElementById("cake");
-    cake.innerHTML = "🎂✨🍓🎂✨";
-    
-    document.getElementById("finalMsg").innerHTML =
-        "💖 Beautiful cake is ready!";
+
+function slice(){
+  document.getElementById("cake").innerHTML="🍰➗🍰➗🍰";
 }
 
-function cutCake() {
-    let cake = document.getElementById("cake");
-
-    cake.style.transform = "scale(0.7) rotate(-5deg)";
-
-    document.getElementById("finalMsg").innerHTML =
-        "🎉 Happy Birthday Princess! 🎉";
-    
-    setTimeout(() => {
-        for (let i = 0; i < 30; i++) {
-            let confetti = document.createElement("div");
-            confetti.innerHTML = "🎉";
-            confetti.style.position = "absolute";
-            confetti.style.left = Math.random() * 100 + "%";
-            confetti.style.top = "0px";
-            confetti.style.fontSize = "20px";
-
-            document.body.appendChild(confetti);
-
-            setTimeout(() => confetti.remove(), 3000);
-        }
-    }, 300);
+function cream(){
+  document.getElementById("cake").innerHTML="🍰🤍🍰🤍🍰";
 }
+
+function top(){
+  window.location.href="final.html";
+}
+
 </script>
-<script src="new_features/glassBowl.js" defer></script>
 
-<script src="new_features/ingredients3D.js" defer></script>
-
-<script src="new_features/mixing3D.js" defer></script>
 </body>
+</html>

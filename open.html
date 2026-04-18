@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Open 🎁</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#111;
+  color:white;
+  font-family:Arial;
+}
+</style>
+</head>
+
+<body>
+
+<div style="text-align:center;">
+  <h1>🎁 Tap to Open</h1>
+  <div style="font-size:100px;cursor:pointer" onclick="openGift()">📦</div>
+</div>
+
+<script>
+function openGift(){
+  let item = localStorage.getItem("item");
+
+  document.body.innerHTML = `
+    <div style="height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;">
+      <h1>🎉 Surprise!<br>Your ${item} is delivered 🎁</h1>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

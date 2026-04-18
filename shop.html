@@ -2,26 +2,244 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Buy Ingredients</title>
-<link rel="stylesheet" href="style.css">
+<title>Select what you wish</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background: radial-gradient(circle at top,#ff512f,#dd2476);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* HEADER */
+.header{
+  margin-top:40px;
+  color:white;
+  text-align:center;
+}
+
+/* STAGE */
+.stage{
+  display:flex;
+  gap:25px;
+  margin-top:80px;
+  perspective:1000px;
+}
+
+/* CARD */
+.card{
+  width:150px;
+  height:160px;
+  background:rgba(255,255,255,0.95);
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* HOVER */
+.card:hover{
+  transform:rotateY(10deg) scale(1.05);
+}
+
+/* SELECTED */
+.card.selected{
+  transform:scale(1.2);
+  box-shadow:0 0 35px rgba(255,255,255,0.8);
+}
+
+/* FADE */
+.card.fade{
+  opacity:0.2;
+  transform:scale(0.9);
+}
+
+/* ICON */
+.card img{
+  width:80px;
+}
+
+/* LABEL */
+.card span{
+  margin-top:10px;
+  font-weight:bold;
+}
+
+/* SHEET */
+.sheet{
+  position:absolute;
+  bottom:-300px;
+  left:0;
+  width:100%;
+  height:260px;
+  background:white;
+  border-radius:25px 25px 0 0;
+  transition:0.5s ease;
+  text-align:center;
+  padding-top:20px;
+}
+
+.sheet.active{
+  bottom:0;
+}
+
+.sheet button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:12px;
+  background:#ff512f;
+  color:white;
+  cursor:pointer;
+}
+
+/* PARTICLES */
+.particle{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:fly 1s ease-out forwards;
+}
+
+@keyframes fly{
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0;}
+}
+
+/* GLOW */
+.glow{
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:rgba(255,255,255,0.08);
+  border-radius:50%;
+  filter:blur(60px);
+}
+</style>
 </head>
 
 <body>
 
-<div class="shop-container">
+<div class="glow" style="top:50px;left:50px;"></div>
+<div class="glow" style="bottom:50px;right:50px;"></div>
 
-<h1 class="title">🛒 Buy Ingredients</h1>
-
-<div id="items"></div>
-
-<div class="cart">
-    <h2>Total: $<span id="total">0</span></h2>
-    <button onclick="checkout()">Checkout</button>
+<div class="header">
+  <h1>Select as you wish</h1>
+  <p>Choose your surprise</p>
 </div>
 
+<div class="stage">
+
+  <div class="card" onclick="selectItem(this,'cake')">
+    <img src="https://pngimg.com/uploads/cake/cake_PNG13113.png">
+    <span>Cake 🎂</span>
+  </div>
+
+  <div class="card" onclick="selectItem(this,'flowers')">
+    <img src="https://pngimg.com/uploads/bouquet/bouquet_PNG20.png">
+    <span>Flowers 🌸</span>
+  </div>
+
+  <div class="card" onclick="selectItem(this,'gift')">
+    <img src="https://pngimg.com/uploads/gift/gift_PNG5955.png">
+    <span>Gift 🎁</span>
+  </div>
+
 </div>
 
-<script src="shop.js"></script>
+<!-- SHEET -->
+<div class="sheet" id="sheet">
+  <h2 id="sheetText">Select an item</h2>
+  <button onclick="goNext()">🚚 Continue Delivery</button>
+</div>
+
+<script>
+
+/* GLOBAL STATE (BUG FREE SYSTEM) */
+function getState(){
+  return JSON.parse(localStorage.getItem("app_state")) || {};
+}
+
+function setState(data){
+  localStorage.setItem("app_state", JSON.stringify(data));
+}
+
+/* SELECT */
+function selectItem(el,item){
+
+  let state = getState();
+  state.item = item;
+  state.step = 1;
+  setState(state);
+
+  document.querySelectorAll(".card").forEach(c=>{
+    c.classList.remove("selected","fade");
+  });
+
+  el.classList.add("selected");
+
+  document.querySelectorAll(".card").forEach(c=>{
+    if(!c.classList.contains("selected")){
+      c.classList.add("fade");
+    }
+  });
+
+  document.getElementById("sheet").classList.add("active");
+  document.getElementById("sheetText").innerText =
+    "🎉 You selected: " + item.toUpperCase();
+
+  burst(el);
+}
+
+/* PARTICLES */
+function burst(el){
+
+  let rect = el.getBoundingClientRect();
+
+  for(let i=0;i<18;i++){
+
+    let p = document.createElement("div");
+    p.className="particle";
+
+    p.style.left = rect.left + rect.width/2 + "px";
+    p.style.top = rect.top + rect.height/2 + "px";
+
+    p.style.setProperty("--x",(Math.random()-0.5)*250+"px");
+    p.style.setProperty("--y",(Math.random()-0.5)*250+"px");
+
+    p.style.background =
+      ["#fff","#ffeb3b","#ff4081","#4caf50","#03a9f4"]
+      [Math.floor(Math.random()*5)];
+
+    document.body.appendChild(p);
+
+    setTimeout(()=>p.remove(),1000);
+  }
+}
+
+/* NEXT */
+function goNext(){
+  let state = getState();
+
+  if(!state.item){
+    alert("Please select an item first!");
+    return;
+  }
+
+  window.location.href="track.html";
+}
+
+</script>
 
 </body>
 </html>

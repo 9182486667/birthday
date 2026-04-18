@@ -1,0 +1,175 @@
+i<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Swiggy Tracking 🚀</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #111827, #000);
+  color: white;
+  overflow: hidden;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.header h1 {
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* ITEM */
+.item {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+/* PIPELINE */
+.pipeline {
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* STEP */
+.step {
+  width: 70%;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: 0.4s;
+  opacity: 0.4;
+}
+
+/* ACTIVE STEP */
+.step.active {
+  opacity: 1;
+  background: rgba(0,255,120,0.15);
+  border: 1px solid rgba(0,255,120,0.4);
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(0,255,120,0.2);
+}
+
+/* DONE STEP */
+.step.done {
+  opacity: 0.8;
+  background: rgba(255,255,255,0.08);
+}
+
+/* PROGRESS BAR */
+.bar {
+  width: 70%;
+  height: 8px;
+  background: #1f2937;
+  margin: 40px auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#22c55e,#00ffcc);
+  transition: 0.5s;
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+/* FLOATING DOT */
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #00ffcc;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 10px #00ffcc;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>🛵 Your Order is Being Tracked</h1>
+  <div class="item" id="itemText"></div>
+</div>
+
+<div class="bar">
+  <div class="fill" id="fill"></div>
+</div>
+
+<div class="pipeline">
+
+  <div class="step" id="s1">🍳 Order Placed</div>
+  <div class="step" id="s2">🏪 Preparing in Store</div>
+  <div class="step" id="s3">🛵 Rider Assigned</div>
+  <div class="step" id="s4">🚚 On the Way</div>
+  <div class="step" id="s5">📍 Arriving Soon</div>
+
+</div>
+
+<script>
+
+let item = localStorage.getItem("item") || "surprise 🎁";
+document.getElementById("itemText").innerText =
+  "Item: " + item;
+
+/* STAGES */
+let steps = [
+  "s1","s2","s3","s4","s5"
+];
+
+let progress = document.getElementById("fill");
+
+let i = 0;
+
+let interval = setInterval(()=>{
+
+  if(i < steps.length){
+
+    document.getElementById(steps[i]).classList.add("active");
+
+    if(i > 0){
+      document.getElementById(steps[i-1]).classList.remove("active");
+      document.getElementById(steps[i-1]).classList.add("done");
+    }
+
+    progress.style.width = ((i+1)/steps.length)*100 + "%";
+
+    i++;
+  }
+  else{
+    clearInterval(interval);
+
+    setTimeout(()=>{
+      window.location.href = "map.html";
+    },800);
+  }
+
+},1200);
+
+</script>
+
+</body>
+</html>

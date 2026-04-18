@@ -1,71 +1,64 @@
-let items = [
-    { name: "Sugar", price: 2, qty: 0 },
-    { name: "Flour", price: 3, qty: 0 },
-    { name: "Eggs", price: 4, qty: 0 },
-    { name: "Milk", price: 3, qty: 0 },
-    { name: "Butter", price: 5, qty: 0 }
+const products = [
+    { name: "Sugar", emoji: "🧂" },
+    { name: "Flour", emoji: "🌾" },
+    { name: "Eggs", emoji: "🥚" },
+    { name: "Milk", emoji: "🥛" },
+    { name: "Butter", emoji: "🧈" }
 ];
 
-function render() {
-    let box = document.getElementById("items");
-    box.innerHTML = "";
+let cart = [];
 
-    let total = 0;
+function renderItems() {
+    const container = document.getElementById("items");
 
-    items.forEach((item, i) => {
-        total += item.price * item.qty;
-
-        box.innerHTML += `
+    container.innerHTML = products.map((p, i) => `
         <div class="item">
-            <div>
-                <h3>${item.name}</h3>
-                <p>$${item.price} × ${item.qty}</p>
-            </div>
-
-            <div>
-                <button onclick="add(${i})">+</button>
-                <button onclick="removeItem(${i})">-</button>
-            </div>
+            <span>${p.emoji} ${p.name}</span>
+            <button onclick="add(${i})">+</button>
         </div>
-        `;
-    });
-
-    document.getElementById("total").innerText = total;
+    `).join("");
 }
 
 function add(i) {
-    items[i].qty++;
-    animateClick(event.target);
-    render();
+    cart.push(products[i]);
+
+    // small animation feel
+    document.body.style.transform = "scale(1.01)";
+    setTimeout(() => document.body.style.transform = "scale(1)", 100);
+
+    updateTotal();
 }
 
-function removeItem(i) {
-    if (items[i].qty > 0) {
-        items[i].qty--;
-        render();
-    }
-}
-
-function animateClick(btn) {
-    btn.style.transform = "scale(0.8)";
-    setTimeout(() => btn.style.transform = "scale(1)", 150);
+function updateTotal() {
+    document.getElementById("total").innerText = cart.length;
 }
 
 function checkout() {
-    let selected = items.filter(i => i.qty > 0);
-
-    if (selected.length < 5) {
-        alert("Buy all ingredients!");
+    if (cart.length === 0) {
+        alert("Add ingredients first 💖");
         return;
     }
 
-    localStorage.setItem("ingredients", JSON.stringify(selected));
+    let order = cart.map(i => i.name);
 
-    document.body.style.opacity = "0";
+    localStorage.setItem("ingredients", JSON.stringify(order));
+
+    // cinematic effect
+    document.body.innerHTML += `
+        <div style="
+            position:fixed;top:0;left:0;
+            width:100%;height:100%;
+            background:black;color:white;
+            display:flex;justify-content:center;
+            align-items:center;font-size:30px;
+        ">
+        🛒 Sending ingredients to kitchen...
+        </div>
+    `;
 
     setTimeout(() => {
         window.location.href = "kitchen.html";
-    }, 500);
+    }, 2000);
 }
 
-render();
+renderItems();

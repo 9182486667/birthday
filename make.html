@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kitchen Mode 👩‍🍳</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#2c3e50,#000);
+  color:white;
+  font-family:Segoe UI;
+  text-align:center;
+}
+
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+  <h1>👩‍🍳 Welcome to Kitchen Mode</h1>
+  <p>Let’s make your cake from scratch</p>
+
+  <button onclick="start()">Start Cooking</button>
+</div>
+
+<script>
+function start(){
+  window.location.href="kitchen.html";
+}
+</script>
+
+</body>
+</html>
